@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional VAPT Testing Application - Comprehensive vulnerability assessment and penetration testing tools">
+  <title>VAPT Pro - Security Testing Suite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">🛡️</div>
+          <span>VAPT Pro</span>
+        </div>
+      </div>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-link active" data-module="dashboard">
+              <span class="nav-icon">📊</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="password">
+              <span class="nav-icon">🔐</span>
+              <span>Password Analyzer</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="xss">
+              <span class="nav-icon">⚠️</span>
+              <span>XSS Tester</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="sql">
+              <span class="nav-icon">💉</span>
+              <span>SQL Injection</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="headers">
+              <span class="nav-icon">🔒</span>
+              <span>Security Headers</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="ssl">
+              <span class="nav-icon">🔑</span>
+              <span>SSL/TLS Checker</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="hash">
+              <span class="nav-icon">🔣</span>
+              <span>Hash Generator</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="encode">
+              <span class="nav-icon">🔄</span>
+              <span>Encode/Decode</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="port">
+              <span class="nav-icon">🌐</span>
+              <span>Port Scanner</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-module="report">
+              <span class="nav-icon">📄</span>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Dashboard Module -->
+      <div id="dashboard" class="module active">
+        <header class="header">
+          <h1 class="page-title">Security Dashboard</h1>
+          <p class="page-subtitle">Comprehensive vulnerability assessment and penetration testing suite</p>
+        </header>
+
+        <div class="grid grid-4">
+          <div class="stat-card critical">
+            <div class="stat-value" id="criticalCount">0</div>
+            <div class="stat-label">Critical</div>
+          </div>
+          <div class="stat-card high">
+            <div class="stat-value" id="highCount">0</div>
+            <div class="stat-label">High Risk</div>
+          </div>
+          <div class="stat-card medium">
+            <div class="stat-value" id="mediumCount">0</div>
+            <div class="stat-label">Medium</div>
+          </div>
+          <div class="stat-card low">
+            <div class="stat-value" id="lowCount">0</div>
+            <div class="stat-label">Low Risk</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <div class="card-icon">🎯</div>
+                Quick Actions
+              </h2>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="switchModule('password')">
+                🔐 Test Password
+              </button>
+              <button class="btn btn-primary" onclick="switchModule('xss')">
+                ⚠️ Check XSS
+              </button>
+              <button class="btn btn-primary" onclick="switchModule('sql')">
+                💉 SQL Injection
+              </button>
+              <button class="btn btn-secondary" onclick="switchModule('report')">
+                📄 View Reports
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <div class="card-icon">ℹ️</div>
+                System Information
+              </h2>
+            </div>
+            <div class="result-box">
+              <div class="result-item">
+                <div class="result-label">Application Version</div>
+                <div class="result-value">VAPT Pro v1.0.0</div>
+              </div>
+              <div class="result-item">
+                <div class="result-label">Total Scans</div>
+                <div class="result-value" id="totalScans">0</div>
+              </div>
+              <div class="result-item">
+                <div class="result-label">Last Scan</div>
+                <div class="result-value" id="lastScan">Never</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Analyzer Module -->
+      <div id="password" class="module">
+        <header class="header">
+          <h1 class="page-title">Password Strength Analyzer</h1>
+          <p class="page-subtitle">Evaluate password security and get recommendations</p>
+        </header>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">Enter Password to Analyze</label>
+            <input type="text" id="passwordInput" class="form-input" placeholder="Enter password...">
+          </div>
+          <button class="btn btn-primary" onclick="analyzePassword()">
+            🔍 Analyze Password
+          </button>
+        </div>
+
+        <div id="passwordResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Analysis Results</h2>
+              <span id="passwordStrengthBadge" class="badge"></span>
+            </div>
+            <div class="result-box" id="passwordAnalysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- XSS Tester Module -->
+      <div id="xss" class="module">
+        <header class="header">
+          <h1 class="page-title">XSS Vulnerability Tester</h1>
+          <p class="page-subtitle">Test input for cross-site scripting vulnerabilities</p>
+        </header>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">Enter Input to Test</label>
+            <textarea id="xssInput" class="form-textarea" placeholder="Enter text or code to test for XSS vulnerabilities..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="testXSS()">
+              🔍 Test for XSS
+            </button>
+            <button class="btn btn-secondary" onclick="loadXSSPayloads()">
+              📋 Load Sample Payloads
+            </button>
+          </div>
+        </div>
+
+        <div id="xssResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">XSS Analysis Results</h2>
+              <span id="xssRiskBadge" class="badge"></span>
+            </div>
+            <div class="result-box" id="xssAnalysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SQL Injection Module -->
+      <div id="sql" class="module">
+        <header class="header">
+          <h1 class="page-title">SQL Injection Detector</h1>
+          <p class="page-subtitle">Detect SQL injection patterns in input</p>
+        </header>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">Enter Query String or Input</label>
+            <textarea id="sqlInput" class="form-textarea" placeholder="Enter query string or user input to test..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="testSQLInjection()">
+              🔍 Test for SQL Injection
+            </button>
+            <button class="btn btn-secondary" onclick="loadSQLPayloads()">
+              📋 Load Sample Payloads
+            </button>
+          </div>
+        </div>
+
+        <div id="sqlResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">SQL Injection Analysis</h2>
+              <span id="sqlRiskBadge" class="badge"></span>
+            </div>
+            <div class="result-box" id="sqlAnalysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Headers Module -->
+      <div id="headers" class="module">
+        <header class="header">
+          <h1 class="page-title">Security Headers Checker</h1>
+          <p class="page-subtitle">Analyze HTTP security headers for any URL</p>
+        </header>
+
+        <div class="card">
+          <div class="alert alert-info">
+            <span>ℹ️</span>
+            <span>Note: This tool checks headers from CORS-enabled URLs. Some sites may block requests.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enter URL to Check</label>
+            <input type="url" id="headerUrl" class="form-input" placeholder="https://example.com">
+          </div>
+          <button class="btn btn-primary" onclick="checkHeaders()">
+            🔍 Check Headers
+          </button>
+        </div>
+
+        <div id="headerResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Security Headers Analysis</h2>
+            </div>
+            <div class="result-box" id="headerAnalysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SSL/TLS Module -->
+      <div id="ssl" class="module">
+        <header class="header">
+          <h1 class="page-title">SSL/TLS Certificate Checker</h1>
+          <p class="page-subtitle">Verify SSL/TLS configuration and certificate details</p>
+        </header>
+
+        <div class="card">
+          <div class="alert alert-info">
+            <span>ℹ️</span>
+            <span>Browser-based SSL checking has limitations. For production use, employ dedicated tools.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enter HTTPS URL</label>
+            <input type="url" id="sslUrl" class="form-input" placeholder="https://example.com">
+          </div>
+          <button class="btn btn-primary" onclick="checkSSL()">
+            🔍 Check SSL/TLS
+          </button>
+        </div>
+
+        <div id="sslResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">SSL/TLS Analysis</h2>
+            </div>
+            <div class="result-box" id="sslAnalysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hash Generator Module -->
+      <div id="hash" class="module">
+        <header class="header">
+          <h1 class="page-title">Hash Generator</h1>
+          <p class="page-subtitle">Generate cryptographic hashes from text input</p>
+        </header>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">Enter Text to Hash</label>
+            <textarea id="hashInput" class="form-textarea" placeholder="Enter text to generate hash..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hash Algorithm</label>
+            <select id="hashAlgorithm" class="form-select">
+              <option value="SHA-256">SHA-256</option>
+              <option value="SHA-384">SHA-384</option>
+              <option value="SHA-512">SHA-512</option>
+              <option value="SHA-1">SHA-1 (Legacy)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="generateHash()">
+            🔣 Generate Hash
+          </button>
+        </div>
+
+        <div id="hashResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Generated Hash</h2>
+            </div>
+            <div class="result-box" id="hashOutput"></div>
+            <button class="btn btn-secondary mt-1" onclick="copyHash()">
+              📋 Copy to Clipboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encode/Decode Module -->
+      <div id="encode" class="module">
+        <header class="header">
+          <h1 class="page-title">Encode / Decode Tools</h1>
+          <p class="page-subtitle">Base64, URL, and HTML encoding/decoding utilities</p>
+        </header>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Base64 Encoding</h2>
+            </div>
+            <div class="form-group">
+              <textarea id="base64Input" class="form-textarea" placeholder="Enter text to encode..."></textarea>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="encodeBase64()">
+                🔄 Encode
+              </button>
+              <button class="btn btn-secondary" onclick="decodeBase64()">
+                🔄 Decode
+              </button>
+            </div>
+            <div id="base64Result" class="result-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">URL Encoding</h2>
+            </div>
+            <div class="form-group">
+              <textarea id="urlInput" class="form-textarea" placeholder="Enter URL to encode..."></textarea>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="encodeURL()">
+                🔄 Encode
+              </button>
+              <button class="btn btn-secondary" onclick="decodeURL()">
+                🔄 Decode
+              </button>
+            </div>
+            <div id="urlResult" class="result-box hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Port Scanner Module -->
+      <div id="port" class="module">
+        <header class="header">
+          <h1 class="page-title">Port Scanner (Educational)</h1>
+          <p class="page-subtitle">Simulated port scanning for learning purposes</p>
+        </header>
+
+        <div class="card">
+          <div class="alert alert-warning">
+            <span>⚠️</span>
+            <span>This is an educational simulation. Browsers cannot perform actual port scanning due to security restrictions.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Host</label>
+            <input type="text" id="portHost" class="form-input" placeholder="example.com" value="localhost">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Port Range</label>
+            <div class="grid grid-2">
+              <input type="number" id="portStart" class="form-input" placeholder="Start Port" value="1" min="1" max="65535">
+              <input type="number" id="portEnd" class="form-input" placeholder="End Port" value="1024" min="1" max="65535">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="scanPorts()">
+            🌐 Start Scan (Simulated)
+          </button>
+        </div>
+
+        <div id="portResults" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Scan Results</h2>
+            </div>
+            <div class="table-container">
+              <table id="portTable">
+                <thead>
+                  <tr>
+                    <th>Port</th>
+                    <th>Status</th>
+                    <th>Service</th>
+                  </tr>
+                </thead>
+                <tbody id="portTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Module -->
+      <div id="report" class="module">
+        <header class="header">
+          <h1 class="page-title">Security Reports</h1>
+          <p class="page-subtitle">View and export security assessment reports</p>
+        </header>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Generate Report</h2>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="generateReport()">
+              📄 Generate Full Report
+            </button>
+            <button class="btn btn-secondary" onclick="exportReportJSON()">
+              💾 Export as JSON
+            </button>
+            <button class="btn btn-secondary" onclick="clearReports()">
+              🗑️ Clear All Data
+            </button>
+          </div>
+        </div>
+
+        <div id="reportContent" class="card">
+          <div class="card-header">
+            <h2 class="card-title">Assessment Summary</h2>
+          </div>
+          <div class="result-box" id="reportSummary">
+            <p style="color: var(--text-secondary);">No reports generated yet. Run some tests to see results here.</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
